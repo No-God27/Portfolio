@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en" class="lenis">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swapnil Poudyal | AI & ML Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        hacker: {
+                            base: '#050505',
+                            accent: '#00ff41',
+                            muted: '#003b00',
+                            dim: '#0d1117',
+                        }
+                    },
+                    fontFamily: {
+                        mono: ['JetBrains Mono', 'monospace'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --hacker-accent: #00ff41;
+            --hacker-muted: #003b00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+        }
+
+        html.lenis, html.lenis body {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(18, 16, 16, 0) 50%,
+                rgba(0, 0, 0, 0.25) 50%
+            ),
+            linear-gradient(
+                90deg,
+                rgba(255, 0, 0, 0.06),
+                rgba(0, 255, 0, 0.02),
+                rgba(0, 0, 255, 0.06)
+            );
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .text-glow {
+            text-shadow: 0 0 10px var(--hacker-accent), 0 0 20px var(--hacker-accent);
+        }
+
+        .border-glow {
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.2), inset 0 0 5px rgba(0, 255, 65, 0.2);
+            border: 1px solid rgba(0, 255, 65, 0.3);
+        }
+
+        .terminal-window {
+            background: rgba(13, 17, 23, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 65, 0.2);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        #custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: var(--hacker-accent);
+            border-radius: 2px;
+            pointer-events: none;
+            z-index: 10000;
+            mix-blend-difference: difference;
+        }
+
+        .reveal-text {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+        }
+
+        .glitch-text {
+            position: relative;
+        }
+
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #050505;
+        }
+
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -2px 0 #ff00c1;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -2px 0 #00fff9, 2px 2px #ff00c1;
+            animation: glitch-anim2 1s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(31px, 9999px, 94px, 0); }
+            4.1% { clip: rect(91px, 9999px, 43px, 0); }
+            8.2% { clip: rect(66px, 9999px, 32px, 0); }
+            12.3% { clip: rect(6px, 9999px, 29px, 0); }
+            16.4% { clip: rect(56px, 9999px, 25px, 0); }
+            20.5% { clip: rect(30px, 9999px, 51px, 0); }
+            24.6% { clip: rect(19px, 9999px, 21px, 0); }
+            28.7% { clip: rect(28px, 9999px, 99px, 0); }
+            32.8% { clip: rect(92px, 9999px, 35px, 0); }
+            36.9% { clip: rect(9px, 9999px, 21px, 0); }
+            41.0% { clip: rect(19px, 9999px, 99px, 0); }
+            45.1% { clip: rect(60px, 9999px, 38px, 0); }
+            49.2% { clip: rect(29px, 9999px, 43px, 0); }
+            53.3% { clip: rect(62px, 9999px, 95px, 0); }
+            57.4% { clip: rect(63px, 9999px, 30px, 0); }
+            61.5% { clip: rect(43px, 9999px, 57px, 0); }
+            65.6% { clip: rect(60px, 9999px, 46px, 0); }
+            69.7% { clip: rect(2px, 9999px, 67px, 0); }
+            73.8% { clip: rect(22px, 9999px, 46px, 0); }
+            77.9% { clip: rect(80px, 9999px, 39px, 0); }
+            82.0% { clip: rect(91px, 9999px, 73px, 0); }
+            86.1% { clip: rect(78px, 9999px, 34px, 0); }
+            90.2% { clip: rect(34px, 9999px, 4px, 0); }
+            94.3% { clip: rect(20px, 9999px, 21px, 0); }
+            98.4% { clip: rect(62px, 9999px, 81px, 0); }
+            100% { clip: rect(67px, 9999px, 98px, 0); }
+        }
+
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 100px, 0); }
+            2% { clip: rect(50px, 9999px, 91px, 0); }
+            4% { clip: rect(20px, 9999px, 76px, 0); }
+            6% { clip: rect(65px, 9999px, 80px, 0); }
+            8% { clip: rect(21px, 9999px, 65px, 0); }
+            10% { clip: rect(81px, 9999px, 39px, 0); }
+            12% { clip: rect(96px, 9999px, 36px, 0); }
+            14% { clip: rect(81px, 9999px, 54px, 0); }
+            16% { clip: rect(76px, 9999px, 61px, 0); }
+            18% { clip: rect(40px, 9999px, 100px, 0); }
+            20% { clip: rect(60px, 9999px, 36px, 0); }
+            22% { clip: rect(50px, 9999px, 62px, 0); }
+            24% { clip: rect(40px, 9999px, 62px, 0); }
+            26% { clip: rect(26px, 9999px, 65px, 0); }
+            28% { clip: rect(74px, 9999px, 57px, 0); }
+            30% { clip: rect(34px, 9999px, 38px, 0); }
+            32% { clip: rect(65px, 9999px, 90px, 0); }
+            34% { clip: rect(15px, 9999px, 48px, 0); }
+            36% { clip: rect(57px, 9999px, 95px, 0); }
+            38% { clip: rect(41px, 9999px, 84px, 0); }
+            40% { clip: rect(69px, 9999px, 79px, 0); }
+            42% { clip: rect(5px, 9999px, 70px, 0); }
+            44% { clip: rect(42px, 9999px, 88px, 0); }
+            46% { clip: rect(56px, 9999px, 26px, 0); }
+            48% { clip: rect(30px, 9999px, 21px, 0); }
+            50% { clip: rect(17px, 9999px, 47px, 0); }
+            52% { clip: rect(78px, 9999px, 49px, 0); }
+            54% { clip: rect(9px, 9999px, 92px, 0); }
+            56% { clip: rect(2px, 9999px, 44px, 0); }
+            58% { clip: rect(15px, 9999px, 64px, 0); }
+            60% { clip: rect(73px, 9999px, 65px, 0); }
+            62% { clip: rect(59px, 9999px, 50px, 0); }
+            64% { clip: rect(47px, 9999px, 3px, 0); }
+            66% { clip: rect(38px, 9999px, 96px, 0); }
+            68% { clip: rect(83px, 9999px, 8px, 0); }
+            70% { clip: rect(6px, 9999px, 17px, 0); }
+            72% { clip: rect(38px, 9999px, 40px, 0); }
+            74% { clip: rect(75px, 9999px, 44px, 0); }
+            76% { clip: rect(64px, 9999px, 49px, 0); }
+            78% { clip: rect(11px, 9999px, 93px, 0); }
+            80% { clip: rect(50px, 9999px, 83px, 0); }
+            82% { clip: rect(93px, 9999px, 85px, 0); }
+            84% { clip: rect(90px, 9999px, 73px, 0); }
+            86% { clip: rect(78px, 9999px, 84px, 0); }
+            88% { clip: rect(60px, 9999px, 1px, 0); }
+            90% { clip: rect(75px, 9999px, 67px, 0); }
+            92% { clip: rect(47px, 9999px, 46px, 0); }
+            94% { clip: rect(61px, 9999px, 87px, 0); }
+            96% { clip: rect(4px, 9999px, 83px, 0); }
+            98% { clip: rect(36px, 9999px, 29px, 0); }
+            100% { clip: rect(13px, 9999px, 20px, 0); }
+        }
+
+        .hacker-btn {
+            position: relative;
+            padding: 1rem 2rem;
+            color: var(--hacker-accent);
+            border: 1px solid var(--hacker-accent);
+            background: transparent;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            overflow: hidden;
+        }
+
+        .hacker-btn:hover {
+            background: var(--hacker-accent);
+            color: #000;
+            box-shadow: 0 0 30px var(--hacker-accent);
+        }
+
+        .hacker-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            transition: 0.5s;
+        }
+
+        .hacker-btn:hover::before {
+            left: 100%;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div id="custom-cursor"></div>
+    <div class="scanlines"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-50 px-8 py-8 transition-all duration-300 border-b border-hacker-accent/5 backdrop-blur-sm bg-hacker-base/10">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="font-mono text-2xl font-bold tracking-tighter text-hacker-accent text-glow">
+                SWAPNIL<span class="animate-pulse">_</span>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-14 font-mono text-[10px] uppercase tracking-[0.4em] font-bold text-neutral-400">
+                <a href="#about" class="hover:text-hacker-accent transition-colors">ABOUT_ME</a>
+                <a href="#projects" class="hover:text-hacker-accent transition-colors">PROJECTS</a>
+                <a href="#contact" class="hover:text-hacker-accent transition-colors">CONTACT</a>
+            </div>
+
+            <button class="font-mono text-[10px] py-2 px-6 border border-hacker-accent/40 text-hacker-accent hover:bg-hacker-accent hover:text-black transition-all tracking-[0.2em] font-bold uppercase">
+                GITHUB_PROFILE
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-[110vh] flex flex-col items-center px-4 overflow-hidden pt-40 pb-20">
+        <div class="absolute inset-0 z-0 opacity-20">
+            <div id="matrix-rain" class="w-full h-full"></div>
+        </div>
+
+        <div class="relative z-10 text-center max-w-5xl mb-16">
+            <div class="mb-8 inline-block font-mono text-xs text-hacker-accent bg-hacker-muted/30 px-4 py-1 border border-hacker-accent/30 rounded-full animate-pulse">
+                STATUS: AI_ENGINEER_ACTIVE
+            </div>
+            
+            <h1 class="font-mono text-[clamp(2.5rem,10vw,8rem)] font-black leading-[0.9] mb-12 tracking-tighter">
+                <span class="block reveal-text text-white">SWAPNIL</span>
+                <span class="block reveal-text text-hacker-accent text-glow py-4">POUDYAL</span>
+            </h1>
+            
+            <p class="reveal-text max-w-2xl mx-auto text-neutral-400 font-mono text-sm md:text-xl mb-16 leading-relaxed">
+                Computer Engineer | Machine Learning & AI Specialist
+                Building intelligent systems that solve real-world problems.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-8 justify-center items-center">
+                <a href="#projects" class="hacker-btn group min-w-[240px]">
+                    EXPLORE_PROJECTS
+                </a>
+                <a href="#about" class="font-mono text-xs text-neutral-500 hover:text-hacker-accent transition-colors flex items-center gap-3 group">
+                    <span class="w-12 h-[1px] bg-neutral-800 group-hover:bg-hacker-accent transition-all"></span>
+                    ABOUT_ME.SH
+                </a>
+            </div>
+        </div>
+
+        <!-- Terminal Mockup -->
+        <div class="w-full max-w-4xl mx-auto relative group z-10">
+            <div class="terminal-window shadow-[0_0_50px_rgba(0,255,65,0.1)] transition-transform duration-500 hover:scale-[1.01]">
+                <div class="bg-[#1a1f26] px-6 py-3 flex items-center justify-between border-b border-white/5">
+                    <div class="flex gap-2.5">
+                        <div class="w-3.5 h-3.5 rounded-full bg-[#ff5f56]"></div>
+                        <div class="w-3.5 h-3.5 rounded-full bg-[#ffbd2e]"></div>
+                        <div class="w-3.5 h-3.5 rounded-full bg-[#27c93f]"></div>
+                    </div>
+                    <div class="text-[10px] font-mono text-neutral-500 uppercase tracking-[0.2em] font-bold">swapnil_ai_terminal v2.4.0</div>
+                    <div class="w-12"></div>
+                </div>
+                <div class="p-8 font-mono text-xs md:text-base text-neutral-300 space-y-3 min-h-[350px] bg-black/40 backdrop-blur-xl" id="terminal-content">
+                    <p class="text-hacker-accent flex gap-3"><span>$</span> <span>sudo ai-init --force</span></p>
+                    <p class="text-neutral-500">[SYSTEM] Initializing core AI protocols...</p>
+                    <p class="text-neutral-500">[SYSTEM] Loading ML models for Kanchi voice assistant...</p>
+                    <p class="text-neutral-500">[SYSTEM] Syncing with neural network training modules...</p>
+                    <p class="text-hacker-accent">[SUCCESS] AI systems online. Accuracy: 98.18%</p>
+                    <div class="flex gap-3">
+                        <span class="text-hacker-accent">$</span>
+                        <span class="animate-pulse w-2.5 h-5 bg-hacker-accent"></span>
+                    </div>
+                </div>
+            </div>
+            <!-- Decorative Glow -->
+            <div class="absolute -inset-2 bg-hacker-accent/5 blur-3xl -z-10"></div>
+        </div>
+
+        <div class="mt-20 font-mono text-[10px] text-neutral-600 uppercase tracking-[0.5em] animate-bounce">
+            SCROLL_TO_EXPLORE
+        </div>
+    </header>
+
+    <!-- Projects Section -->
+    <section id="projects" class="relative py-32 px-6 overflow-hidden border-t border-hacker-accent/10">
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="mb-32 flex flex-col md:flex-row md:items-start justify-between gap-12">
+                <div class="max-w-2xl reveal-item opacity-0">
+                    <span class="font-mono text-xs text-hacker-accent mb-6 block tracking-[0.3em]">01 // PROJECTS</span>
+                    <h2 class="font-mono text-5xl md:text-8xl font-bold tracking-tighter uppercase leading-[0.85] mb-8">
+                        Featured <br> <span class="text-hacker-accent">Projects.</span>
+                    </h2>
+                    <div class="flex gap-4 items-center">
+                        <div class="w-4 h-4 bg-hacker-accent shadow-[0_0_15px_#00ff41] animate-pulse"></div>
+                        <div class="w-2 h-2 bg-hacker-accent/40"></div>
+                    </div>
+                </div>
+                <div class="max-w-sm md:pt-12 reveal-item opacity-0">
+                    <p class="text-neutral-500 font-mono text-sm leading-relaxed border-l border-hacker-accent/30 pl-6">
+                        Explore my portfolio of AI and machine learning projects, from Nepali voice assistants to network security systems.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <a href="https://github.com/No-God27/Kanchii-Nepali-virtuak-assistant" target="_blank" class="terminal-window p-10 group hover:border-hacker-accent/50 transition-all duration-500 reveal-item opacity-0 bg-hacker-base/40 backdrop-blur-md">
+                    <div class="w-14 h-14 mb-10 text-hacker-accent border border-hacker-accent/20 rounded-full flex items-center justify-center bg-hacker-accent/5">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3 class="font-mono text-xl font-bold mb-6 text-white group-hover:text-hacker-accent transition-colors uppercase tracking-tight">KANCHI_VOICE</h3>
+                    <p class="text-neutral-500 font-mono text-sm leading-relaxed mb-10">
+                        Nepali voice-to-text assistant with news, weather, and note-taking features. Activated by "Kanxi कान्छी".
+                    </p>
+                    <div class="pt-8 border-t border-white/5 flex justify-between items-center">
+                        <span class="font-mono text-[10px] text-neutral-600 group-hover:text-hacker-accent transition-colors">GITHUB_REPO</span>
+                        <div class="w-1.5 h-1.5 bg-neutral-800 group-hover:bg-hacker-accent rounded-full"></div>
+                    </div>
+                </a>
+
+                <!-- Project 2 -->
+                <a href="https://github.com/No-God27/Real-Time-Feature-Extraction-of-Packets-using-CICFLOWMETER" target="_blank" class="terminal-window p-10 group hover:border-hacker-accent/50 transition-all duration-500 reveal-item opacity-0 bg-hacker-base/40 backdrop-blur-md">
+                    <div class="w-14 h-14 mb-10 text-hacker-accent border border-hacker-accent/20 rounded-full flex items-center justify-center bg-hacker-accent/5">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    </div>
+                    <h3 class="font-mono text-xl font-bold mb-6 text-white group-hover:text-hacker-accent transition-colors uppercase tracking-tight">NETWORK_AI</h3>
+                    <p class="text-neutral-500 font-mono text-sm leading-relaxed mb-10">
+                        Real-time network analyzer with CICFlowMeter integration. Captures packets for 10 seconds and extracts features.
+                    </p>
+                    <div class="pt-8 border-t border-white/5 flex justify-between items-center">
+                        <span class="font-mono text-[10px] text-neutral-600 group-hover:text-hacker-accent transition-colors">GITHUB_REPO</span>
+                        <div class="w-1.5 h-1.5 bg-neutral-800 group-hover:bg-hacker-accent rounded-full"></div>
+                    </div>
+                </a>
+
+                <!-- Project 3 -->
+                <a href="https://github.com/No-God27/Clima_Crop" target="_blank" class="terminal-window p-10 group hover:border-hacker-accent/50 transition-all duration-500 reveal-item opacity-0 bg-hacker-base/40 backdrop-blur-md">
+                    <div class="w-14 h-14 mb-10 text-hacker-accent border border-hacker-accent/20 rounded-full flex items-center justify-center bg-hacker-accent/5">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    </div>
+                    <h3 class="font-mono text-xl font-bold mb-6 text-white group-hover:text-hacker-accent transition-colors uppercase tracking-tight">CLIMA_CROP</h3>
+                    <p class="text-neutral-500 font-mono text-sm leading-relaxed mb-10">
+                        AI-driven crop recommendation system based on weather and soil conditions. Uses scikit-learn regression models.
+                    </p>
+                    <div class="pt-8 border-t border-white/5 flex justify-between items-center">
+                        <span class="font-mono text-[10px] text-neutral-600 group-hover:text-hacker-accent transition-colors">GITHUB_REPO</span>
+                        <div class="w-1.5 h-1.5 bg-neutral-800 group-hover:bg-hacker-accent rounded-full"></div>
+                    </div>
+                </a>
+
+                <!-- Project 4 -->
+                <a href="https://github.com/No-God27/Real_Time_Network_Intrusion_System" target="_blank" class="terminal-window p-10 group hover:border-hacker-accent/50 transition-all duration-500 reveal-item opacity-0 bg-hacker-base/40 backdrop-blur-md">
+                    <div class="w-14 h-14 mb-10 text-hacker-accent border border-hacker-accent/20 rounded-full flex items-center justify-center bg-hacker-accent/5">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3 class="font-mono text-xl font-bold mb-6 text-white group-hover:text-hacker-accent transition-colors uppercase tracking-tight">NETWORK_SECURITY</h3>
+                    <p class="text-neutral-500 font-mono text-sm leading-relaxed mb-10">
+                        DNN-based network intrusion detection system with 98.18% accuracy. Also includes phishing URL classifier.
+                    </p>
+                    <div class="pt-8 border-t border-white/5 flex justify-between items-center">
+                        <span class="font-mono text-[10px] text-neutral-600 group-hover:text-hacker-accent transition-colors">GITHUB_REPO</span>
+                        <div class="w-1.5 h-1.5 bg-neutral-800 group-hover:bg-hacker-accent rounded-full"></div>
+                    </div>
+                </a>
+
+                <!-- Project 5 -->
+                <a href="https://github.com/No-God27/Image_caption_generator-" target="_blank" class="terminal-window p-10 group hover:border-hacker-accent/50 transition-all duration-500 reveal-item opacity-0 bg-hacker-base/40 backdrop-blur-md">
+                    <div class="w-14 h-14 mb-10 text-hacker-accent border border-hacker-accent/20 rounded-full flex items-center justify-center bg-hacker-accent/5">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3 class="font-mono text-xl font-bold mb-6 text-white group-hover:text-hacker-accent transition-colors uppercase tracking-tight">IMAGE_CAPTION</h3>
+                    <p class="text-neutral-500 font-mono text-sm leading-relaxed mb-10">
+                        CNN + LSTM model that generates English captions from images using Flickr8k dataset.
+                    </p>
+                    <div class="pt-8 border-t border-white/5 flex justify-between items-center">
+                        <span class="font-mono text-[10px] text-neutral-600 group-hover:text-hacker-accent transition-colors">GITHUB_REPO</span>
+                        <div class="w-1.5 h-1.5 bg-neutral-800 group-hover:bg-hacker-accent rounded-full"></div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="relative h-screen flex items-center justify-center overflow-hidden border-y border-hacker-accent/10">
+        <div class="absolute inset-0 z-0">
+            <div id="parallax-bg" class="absolute inset-0 w-full h-[120%] bg-[url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=2000&q=80')] bg-cover bg-center opacity-[0.07] grayscale contrast-[1.2]"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-6 w-full max-w-5xl">
+            <div class="relative inline-block mb-12 reveal-item opacity-0">
+                <div class="absolute -top-12 -left-12 w-4 h-4 bg-hacker-accent shadow-[0_0_15px_#00ff41]"></div>
+                <h2 class="font-mono text-5xl md:text-[10rem] font-black tracking-tighter text-white/10 uppercase select-none leading-none">AI_EXPERTISE</h2>
+            </div>
+            
+            <div class="max-w-3xl mx-auto terminal-window p-16 border-hacker-accent/20 bg-hacker-base/60 backdrop-blur-xl reveal-item opacity-0">
+                <p class="font-mono text-sm md:text-2xl text-hacker-accent mb-12 leading-tight tracking-tight uppercase">
+                    "BUILDING INTELLIGENT SYSTEMS THAT SOLVE REAL-WORLD PROBLEMS<br>
+                    FROM NEPALI VOICE ASSISTANTS TO AGRICULTURAL AI AND NETWORK SECURITY."
+                </p>
+                <div class="w-24 h-[1px] bg-hacker-accent mx-auto mb-8"></div>
+                <p class="font-mono text-[10px] text-neutral-600 uppercase tracking-[0.4em] font-bold">ENGINEER_VERIFIED: SWAPNIL_POUDYAL</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <footer id="contact" class="py-32 px-6 border-t border-hacker-accent/10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20">
+            <div>
+                <h2 class="font-mono text-5xl md:text-7xl font-bold tracking-tighter mb-12 uppercase leading-none">
+                    CONNECT WITH <br> <span class="text-hacker-accent">ME.</span>
+                </h2>
+                <div class="space-y-8">
+                    <p class="text-neutral-400 font-mono text-sm max-w-md leading-relaxed">
+                        Interested in collaborating on AI/ML projects? Reach out to discuss potential opportunities.
+                    </p>
+                    <div class="flex gap-4">
+                        <input type="email" placeholder="YOUR_EMAIL@DOMAIN.COM" class="bg-transparent border border-white/10 px-6 py-4 font-mono text-xs w-full max-w-xs focus:outline-none focus:border-hacker-accent transition-colors">
+                        <button class="hacker-btn py-4">SEND_MESSAGE</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-col justify-between">
+                <div class="grid grid-cols-2 gap-12">
+                    <div class="space-y-6">
+                        <p class="font-mono text-[10px] text-hacker-accent uppercase tracking-widest font-bold">LINKS</p>
+                        <div class="flex flex-col gap-4 font-mono text-xs text-neutral-500">
+                            <a href="https://github.com/No-God27" class="hover:text-hacker-accent transition-colors">GITHUB_PROFILE</a>
+                            <a href="https://www.instagram.com/s_wapnil27/" class="hover:text-hacker-accent transition-colors">INSTAGRAM</a>
+                            <a href="mailto:swapunil27@gmail.com" class="hover:text-hacker-accent transition-colors">EMAIL_ME</a>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <p class="font-mono text-[10px] text-hacker-accent uppercase tracking-widest font-bold">LOCATION</p>
+                        <div class="font-mono text-xs text-neutral-500">
+                            <p>KATHMANDU, NEPAL</p>
+                            <p>LAT: 27.7172 N</p>
+                            <p>LNG: 85.324 E</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pt-20 flex flex-col md:flex-row justify-between items-center gap-8 border-t border-white/5 mt-20">
+                    <p class="font-mono text-[10px] text-neutral-600">© 2026 SWAPNIL POUDYAL. ALL RIGHTS RESERVED.</p>
+                    <div class="flex gap-8 font-mono text-[10px] text-neutral-600">
+                        <a href="#" class="hover:text-white transition-colors">PRIVACY_POL</a>
+                        <a href="#" class="hover:text-white transition-colors">TERMS_COND</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.getElementById('custom-cursor');
+        window.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, {
+                x: e.clientX - 10,
+                y: e.clientY - 10,
+                duration: 0.1,
+                ease: "power2.out"
+            });
+        });
+
+        // Initialize Lenis
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            orientation: 'vertical',
+            gestureOrientation: 'vertical',
+            smoothWheel: true,
+            wheelMultiplier: 1,
+            touchMultiplier: 2,
+            infinite: false,
+        });
+
+        // Sync GSAP with Lenis
+        lenis.on('scroll', ScrollTrigger.update);
+
+        gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+        });
+
+        gsap.ticker.lagSmoothing(0);
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Text Reveal
+        const tl = gsap.timeline();
+        tl.from(".reveal-text", {
+            y: 100,
+            opacity: 0,
+            duration: 1.2,
+            stagger: 0.2,
+            ease: "power4.out"
+        });
+
+        // Parallax Background
+        gsap.to("#parallax-bg", {
+            scrollTrigger: {
+                trigger: "#parallax-bg",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true
+            },
+            y: "-20%",
+            ease: "none"
+        });
+
+        // Section Reveal Animations
+        gsap.utils.toArray('section').forEach(section => {
+            const reveals = section.querySelectorAll('.reveal-item');
+            
+            if (reveals.length > 0) {
+                gsap.to(reveals, {
+                    scrollTrigger: {
+                        trigger: section,
+                        start: "top 70%",
+                        toggleActions: "play none none reverse",
+                    },
+                    y: 0,
+                    opacity: 1,
+                    duration: 1.2,
+                    stagger: 0.2,
+                    ease: "power3.out"
+                });
+            }
+        });
+
+        // Matrix Rain Animation (Simplified)
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        const matrixRain = document.getElementById('matrix-rain');
+        matrixRain.appendChild(canvas);
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$#@%&*';
+        const fontSize = 14;
+        const columns = Math.floor(width / fontSize);
+        const drops = new Array(columns).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(5, 5, 5, 0.05)';
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.fillStyle = '#00ff41';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = characters.charAt(Math.floor(Math.random() * characters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 50);
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            drops.length = Math.floor(width / fontSize);
+            drops.fill(1);
+        });
+
+        // Interactive Cursor Effects
+        const interactiveElements = document.querySelectorAll('button, a, .terminal-window');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                gsap.to(cursor, { 
+                    scale: 2.5, 
+                    backgroundColor: 'transparent',
+                    border: '1px solid #00ff41',
+                    duration: 0.3 
+                });
+            });
+            el.addEventListener('mouseleave', () => {
+                gsap.to(cursor, { 
+                    scale: 1, 
+                    backgroundColor: '#00ff41',
+                    border: 'none',
+                    duration: 0.3 
+                });
+            });
+        });
+
+    </script>
+</body>
+</html>
