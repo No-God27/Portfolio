@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Swapnil Poudyal | AI & ML Engineer</title>
+    <title>Swapnil Poudyal | Computer Engineer</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
@@ -39,9 +39,10 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            cursor: none;
+            
         }
 
+      
         html.lenis, html.lenis body {
             height: auto;
         }
@@ -104,7 +105,8 @@
             border-radius: 2px;
             pointer-events: none;
             z-index: 10000;
-            mix-blend-difference: difference;
+            mix-blend-mode: difference;
+           
         }
 
         .reveal-text {
@@ -267,7 +269,6 @@
     <div id="custom-cursor"></div>
     <div class="scanlines"></div>
 
-    <!-- Navigation -->
     <nav class="fixed top-0 left-0 w-full z-50 px-8 py-8 transition-all duration-300 border-b border-hacker-accent/5 backdrop-blur-sm bg-hacker-base/10">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
             <a href="#" class="font-mono text-2xl font-bold tracking-tighter text-hacker-accent text-glow">
@@ -286,7 +287,6 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
     <header class="relative min-h-[110vh] flex flex-col items-center px-4 overflow-hidden pt-40 pb-20">
         <div class="absolute inset-0 z-0 opacity-20">
             <div id="matrix-rain" class="w-full h-full"></div>
@@ -294,7 +294,7 @@
 
         <div class="relative z-10 text-center max-w-5xl mb-16">
             <div class="mb-8 inline-block font-mono text-xs text-hacker-accent bg-hacker-muted/30 px-4 py-1 border border-hacker-accent/30 rounded-full animate-pulse">
-                STATUS: AI_ENGINEER_ACTIVE
+                STATUS: ENGINEER_ACTIVE
             </div>
             
             <h1 class="font-mono text-[clamp(2.5rem,10vw,8rem)] font-black leading-[0.9] mb-12 tracking-tighter">
@@ -303,7 +303,7 @@
             </h1>
             
             <p class="reveal-text max-w-2xl mx-auto text-neutral-400 font-mono text-sm md:text-xl mb-16 leading-relaxed">
-                Computer Engineer | Machine Learning & AI Specialist
+                Computer Engineer | Machine Learning,AI And Network Specialist<br>
                 Building intelligent systems that solve real-world problems.
             </p>
             
@@ -327,7 +327,7 @@
                         <div class="w-3.5 h-3.5 rounded-full bg-[#ffbd2e]"></div>
                         <div class="w-3.5 h-3.5 rounded-full bg-[#27c93f]"></div>
                     </div>
-                    <div class="text-[10px] font-mono text-neutral-500 uppercase tracking-[0.2em] font-bold">swapnil_ai_terminal v2.4.0</div>
+                    <div class="text-[10px] font-mono text-neutral-500 uppercase tracking-[0.2em] font-bold">swapnil_terminal v2.4.0</div>
                     <div class="w-12"></div>
                 </div>
                 <div class="p-8 font-mono text-xs md:text-base text-neutral-300 space-y-3 min-h-[350px] bg-black/40 backdrop-blur-xl" id="terminal-content">
@@ -530,6 +530,7 @@
             gsap.to(cursor, {
                 x: e.clientX - 10,
                 y: e.clientY - 10,
+                opacity: 1,
                 duration: 0.1,
                 ease: "power2.out"
             });
@@ -643,7 +644,7 @@
         });
 
         // Interactive Cursor Effects
-        const interactiveElements = document.querySelectorAll('button, a, .terminal-window');
+        const interactiveElements = document.querySelectorAll('button, a,.terminal-window');
         interactiveElements.forEach(el => {
             el.addEventListener('mouseenter', () => {
                 gsap.to(cursor, { 
